@@ -1,0 +1,32 @@
+# Non-essential / scratch / unrelated directories
+.vscode/
+backup/
+New folder/
+Journal/
+Report_Figures/
+Saathi_Redesign/
+
+# Scratch / duplicate notebooks and presentations
+test.pptx
+HMT_Transformer_v3_6*.ipynb
+.ipynb_checkpoints/
+
+# Large datasets, model checkpoints, and serialized artifacts
+*.pt
+*.pth
+*.joblib
+NGA_West_filtered.csv
+results/checkpoints/
+results/preprocessing/
+
+# Duplicate root-level tables in results/ (kept under results/metrics/)
+results/Table*.csv
+results/HMT_Report_Tables.xlsx
+
+# Python cache & environment artifacts
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+dist/
+build/

@@ -1,0 +1,92 @@
+{
+  "project": "HMT-Transformer v3",
+  "timestamp": "2026-10-22 17:01:29",
+  "model_architecture": {
+    "type": "HMTTransformerV3",
+    "core_tokens": 7,
+    "token_labels": [
+      "[CLS]",
+      "Mw",
+      "Rjb",
+      "log10(Rjb)",
+      "log10(Vs30)",
+      "Depth",
+      "Fault"
+    ],
+    "d_model": 160,
+    "n_heads": 8,
+    "n_layers": 5,
+    "n_decoder_queries": 32,
+    "total_parameters": 2377601
+  },
+  "feature_engineering": {
+    "log_convention": "Base-10 (np.log10)",
+    "features": [
+      "Mw",
+      "Rjb",
+      "log10(Rjb)",
+      "log10(Vs30)",
+      "Depth",
+      "Fault"
+    ],
+    "target_transformation": "log10(PSA in g)"
+  },
+  "spectral_periods": {
+    "count": 32,
+    "periods_s": [
+      0.01,
+      0.02,
+      0.03,
+      0.04,
+      0.05,
+      0.06,
+      0.07,
+      0.08,
+      0.09,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0
+    ],
+    "pga_proxy_period_s": 0.01
+  },
+  "dataset_partitioning": {
+    "method": "GroupShuffleSplit by EQID",
+    "total_records": 10269,
+    "train_records": 6907,
+    "val_records": 1493,
+    "test_records": 1869
+  },
+  "test_metrics": {
+    "mean_r2": 0.7840896267443895,
+    "mean_rmse": 0.5261942148208618,
+    "mean_bias": -0.04664105921983719,
+    "pga_r2": 0.8186445832252502,
+    "t1s_r2": 0.7431151866912842
+  },
+  "artifacts": {
+    "checkpoint": "results/checkpoints/hmt_transformer_v3_log10_32p_best.pt",
+    "preprocessing": "results/preprocessing/hmt_v3_log10_32p_preprocessing.joblib",
+    "excel_tables": "results/metrics/HMT_Report_Tables.xlsx",
+    "training_logs": "results/logs/training_history.json"
+  }
+}
